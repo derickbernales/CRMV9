@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investors CRM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8f9fa;color:#111;font-size:14px}
+#app{display:flex;height:100vh;overflow:hidden}
+#sb{width:200px;flex-shrink:0;background:#1a1a2e;color:#ccc;display:flex;flex-direction:column;overflow-y:auto}
+.logo{padding:18px 16px 14px;border-bottom:1px solid #2a2a3e}
+.logo h1{font-size:15px;font-weight:600;color:#fff}
+.logo .ct{font-size:11px;color:#666;margin-top:3px}
+.nav{padding:8px 0}
+.nb{display:flex;align-items:center;gap:9px;padding:9px 16px;cursor:pointer;font-size:13px;color:#888;border:none;background:none;width:100%;text-align:left;transition:all 0.15s}
+.nb:hover{background:#242440;color:#fff}
+.nb.on{background:#242440;color:#a5b4fc;font-weight:500}
+#mn{flex:1;overflow:auto;background:#f8f9fa}
+.mi{padding:24px}
+h2.pt{font-size:20px;font-weight:600;margin-bottom:4px}
+.sub{font-size:13px;color:#666;margin-bottom:20px}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.kc{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px}
+.kv{font-size:24px;font-weight:600;color:#111}
+.kl{font-size:12px;color:#888;margin-top:3px}
+.ks{font-size:12px;color:#555;margin-top:2px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;margin-bottom:16px}
+.ch{padding:12px 16px;border-bottom:1px solid #e5e7eb;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:9px 14px;text-align:left;color:#888;font-weight:500;border-bottom:1px solid #e5e7eb;white-space:nowrap;font-size:12px;background:#fafafa}
+td{padding:9px 14px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.row:hover td{background:#f9f9ff;cursor:pointer}
+.bdg{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:500}
+.green{background:#dcfce7;color:#166534}
+.blue{background:#dbeafe;color:#1e40af}
+.amber{background:#fef3c7;color:#92400e}
+.gray{background:#f3f4f6;color:#4b5563}
+.fil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.fil input,.fil select,.fil button{font-size:13px;padding:7px 11px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:#111}
+.fil input{flex:1;min-width:180px}
+.fil button{cursor:pointer;background:#f3f4f6}
+.fil button:hover{background:#e5e7eb}
+.pg{padding:10px 16px;border-top:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#888}
+.pg button{padding:5px 12px;font-size:12px;border:1px solid #d1d5db;border-radius:6px;background:#fff;cursor:pointer}
+.pg button:disabled{opacity:0.4;cursor:default}
+.bk{font-size:13px;color:#4f46e5;background:none;border:none;cursor:pointer;padding:0 0 16px;display:flex;align-items:center;gap:5px}
+.av{width:44px;height:44px;border-radius:50%;background:#eef2ff;color:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex-shrink:0}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-bottom:16px}
+.sc2{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px}
+.sv{font-size:18px;font-weight:600}.sl{font-size:11px;color:#888;margin-top:2px}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ec{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px}
+.en{font-size:13px;font-weight:600;margin-bottom:2px}
+.ed{font-size:11px;color:#888;margin-bottom:10px;font-family:monospace}
+.bar{height:4px;background:#e5e7eb;border-radius:2px;margin-top:10px;overflow:hidden}
+.bf{height:100%;border-radius:2px}
+.uz{border:2px dashed #d1d5db;border-radius:10px;padding:40px 24px;text-align:center;cursor:pointer;background:#fafafa}
+.uz:hover{border-color:#4f46e5;background:#f5f3ff}
+.uz p{font-size:14px;font-weight:500;margin-bottom:4px}
+.uz small{font-size:12px;color:#888}
+.al{padding:12px 16px;border-radius:8px;font-size:13px;margin-top:14px}
+.al-ok{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.al-er{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.fb{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px;margin-top:16px;font-size:13px}
+.fb h3{font-size:13px;font-weight:600;margin-bottom:8px}
+.seg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 16px}
+.seg{background:#f9fafb;border-radius:8px;padding:12px}
+.seg-v{font-size:20px;font-weight:600}
+.seg-l{font-size:12px;font-weight:500;margin-top:3px}
+.seg-s{font-size:11px;color:#888;margin-top:1px}
+
+#lock-screen{position:fixed;inset:0;background:#f8f9fa;display:flex;align-items:center;justify-content:center;z-index:9999}
+#lock-box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:40px 36px;width:320px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,0.07)}
+#lock-box h2{font-size:18px;font-weight:600;margin-bottom:4px}
+#lock-box p{font-size:13px;color:#888;margin-bottom:24px}
+#lock-box input{width:100%;padding:10px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;text-align:center;letter-spacing:2px;outline:none;margin-bottom:10px}
+#lock-box input:focus{border-color:#4f46e5}
+#lock-box button{width:100%;padding:10px;background:#4f46e5;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer}
+#lock-box button:hover{background:#4338ca}
+#lock-err{font-size:12px;color:#dc2626;margin-top:8px;min-height:18px}
+</style>
+</head>
+<body>
+<div id="lock-screen">
+  <div id="lock-box">
+    <div style="font-size:32px;margin-bottom:12px">🔒</div>
+    <h2>Investors CRM</h2>
+    <p>Enter the password to continue</p>
+    <input type="password" id="pw-input" placeholder="Password" onkeydown="if(event.key==='Enter')checkPw()">
+    <button onclick="checkPw()">Unlock</button>
+    <div id="lock-err"></div>
+  </div>
+</div>
+<script>
+// Set your password here ↓
+const CRM_PASSWORD = 'investors2024';
+function checkPw(){
+  const val = document.getElementById('pw-input').value;
+  if(val === CRM_PASSWORD){
+    document.getElementById('lock-screen').style.display='none';
+  } else {
+    const err = document.getElementById('lock-err');
+    err.textContent = 'Incorrect password. Try again.';
+    document.getElementById('pw-input').value='';
+    document.getElementById('pw-input').focus();
+    setTimeout(()=>err.textContent='', 3000);
+  }
+}
+document.addEventListener('DOMContentLoaded',()=>document.getElementById('pw-input').focus());
+</script>
+
+<div id="app">
+<aside id="sb">
+ <div class="logo"><h1>⚡ Investors CRM</h1><div class="ct" id="sc">3,338 contacts · 36 events</div></div>
+ <div class="nav">
+  <button class="nb on" data-v="c">👥 Contacts</button>
+  <button class="nb" data-v="d">📊 Events Summary</button>
+  <button class="nb" data-v="e">🗓 Events</button>
+  <button class="nb" data-v="s">📋 Surveys & Polls</button>
+ <button class="nb" data-v="i">📨 Invites</button>
+ <button class="nb" data-v="t">📝 Typeform Summary</button>
+ <button class="nb" data-v="u">⬆ Upload</button>
+ </div>
+</aside>
+<div id="mn"><div class="mi" id="ct">Loading…</div></div>
+</div>
+<script>
+// Load contacts from JSON data files via fetch
+let contacts = [];
+let events = [];
+async function loadFromStorage() {
+  const ct = document.getElementById('ct');
+  ct.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:400px;flex-direction:column;gap:12px"><div style="font-size:14px;color:#888" id="load-msg">Loading contacts…</div><div style="width:200px;height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden"><div id="load-bar" style="height:100%;background:#4f46e5;width:0%;transition:width 0.2s;border-radius:3px"></div></div></div>';
+  try {
+    // Load events
+    const evRes = await fetch('data/events.json');
+    events = await evRes.json();
+
+    // Load all contact chunks in parallel batches
+    let allContacts = [];
+    const files = ['contacts_0','contacts_1','contacts_2','contacts_3','contacts_4','contacts_5','contacts_6','contacts_7','contacts_8','contacts_9','contacts_10','contacts_11','contacts_12','contacts_13','contacts_14','contacts_15','contacts_16','contacts_17','contacts_18','contacts_19','contacts_20'];
+    const total = files.length;
+    for (let i = 0; i < total; i++) {
+      const res = await fetch('data/' + files[i] + '.json');
+      if (!res.ok) throw new Error('Failed: ' + files[i] + '.json HTTP ' + res.status);
+      const text = await res.text();
+      let batch;
+      try { batch = JSON.parse(text); } catch(e) { throw new Error('Bad JSON in ' + files[i] + ': ' + text.slice(0,80)); }
+      allContacts = allContacts.concat(batch);
+      document.getElementById('load-msg').textContent = 'Loading… ' + allContacts.length.toLocaleString() + ' contacts';
+      document.getElementById('load-bar').style.width = Math.round((i+1)/total*100) + '%';
+    }
+
+    // Expand compressed contacts
+    contacts = allContacts.map(r => ({
+      id:r.id, firstName:r.fn||'', lastName:r.ln||'', email:r.em,
+      ny:r.ny===1, accredited:r.ac, openRate:r.or, clickRate:r.cr,
+      totalRegistered:r.tr, totalAttended:r.ta, surveysAnswered:r.sa, surveyTopics:r.st,
+      beeStatus:r.bs||'', totalSent:r.ts||0, totalOpened:r.to||0, totalClicked:r.tc||0,
+      lastOpened:r.lo||'', lastClicked:r.lc||'', tags:r.tg||'', assetClasses:r.as||'',
+      portfolioSize:r.ps||'', investingExp:r.ix||'', investNext12:r.i12||'',
+      topicInterest:r.ti||'', channel:r.ch||'', acquisitionSource:r.aq||'',
+      whyPrivateMarkets:r.wpm||'', whySubscribed:r.ws||'',
+      surveyTopicRequest:r.str||'', surveyContentSource:r.scs||'',
+      avgEventRating:r.ar||null,interestedCompanies:r.ic||[],futureTopics:r.ft||'',eventSurveys:r.es||[],invites:r.inv||[],invitesSent:r.ti_sent||0,invitesAttended:r.ti_att||0,_search:(r.fn+' '+r.ln+' '+r.em).toLowerCase(),
+      eventHistory:(r.ev||[]).map(e=>({name:e[0],date:e[1],status:e[2]==='A'?'Attended':'No Show'}))
+    }));
+
+    document.getElementById('sc').textContent = contacts.length.toLocaleString() + ' contacts · ' + events.length + ' events';
+    render();
+  } catch(e) {
+    document.getElementById('ct').innerHTML = '<div style="padding:40px;text-align:center;color:#dc2626">Error: ' + e.message + '</div>';
+  }
+}
+loadFromStorage();
+let view='c',selC=null,srch='',fAc='All',fNY='All',sBy='ta',sDir='desc',pg=1;
+const PS=50;
+function eng(c){return c.totalRegistered?Math.round(c.totalAttended/c.totalRegistered*100):0;}
+function bFor(s){if(s>=80)return{l:'Champion',c:'green'};if(s>=50)return{l:'Active',c:'blue'};if(s>=20)return{l:'Occasional',c:'amber'};return{l:'Inactive',c:'gray'};}
+function pct(n){return Math.round(n*100)+'%';}
+function fmt(n){return Number(n).toLocaleString();}
+function ini(c){return((c.firstName||'?')[0]+(c.lastName||'?')[0]).toUpperCase();}
+let _filCache=null,_filKey='';
+function getFil(){
+  const key=srch+'|'+fAc+'|'+fNY+'|'+sBy+'|'+sDir;
+  if(_filCache&&_filKey===key)return _filCache;
+  let l=contacts;
+  if(srch.trim()){const q=srch.toLowerCase();l=l.filter(c=>c._search.includes(q));}
+  if(fAc!=='All')l=l.filter(c=>c.accredited===fAc);
+  if(fNY==='NY')l=l.filter(c=>c.ny);
+  if(fNY==='Non-NY')l=l.filter(c=>!c.ny);
+  const fld={ta:'totalAttended',tr:'totalRegistered',or:'openRate',fn:'firstName'}[sBy]||sBy;
+  _filCache=[...l].sort((a,b)=>{let va=a[fld],vb=b[fld];if(typeof va==='string'){va=va.toLowerCase();vb=vb.toLowerCase();}return va<vb?(sDir==='asc'?-1:1):va>vb?(sDir==='asc'?1:-1):0;});
+  _filKey=key;
+  return _filCache;
+}
+function invalidateCache(){_filCache=null;}
+
+function rInvites(){
+  // Build invite stats per event
+  const eventStats={};
+  contacts.forEach(c=>{
+    if(!c.invites||!c.invites.length) return;
+    c.invites.forEach(inv=>{
+      if(!eventStats[inv.event]) eventStats[inv.event]={invited:0,attended:0};
+      eventStats[inv.event].invited++;
+      if(inv.attended) eventStats[inv.event].attended++;
+    });
+  });
+  const evList=Object.entries(eventStats).map(([e,v])=>({event:e,invited:v.invited,attended:v.attended,rate:v.invited?Math.round(v.attended/v.invited*100):0})).sort((a,b)=>b.rate-a.rate);
+  const totalInvited=contacts.filter(c=>c.invitesSent>0).length;
+  const neverAttended=contacts.filter(c=>c.invitesSent>0&&c.invitesAttended===0).length;
+  const alwaysAttended=contacts.filter(c=>c.invitesSent>=3&&c.invitesAttended===c.invitesSent).length;
+  function bar(v,max,col){return `<div style="height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${Math.round(v/max*100)}%;background:${col};border-radius:4px"></div></div>`;}
+  function sec(title,icon,content){return `<div class="card" style="margin-bottom:14px"><div class="ch">${icon} ${title}</div><div style="padding:14px 16px">${content}</div></div>`;}
+  const evHtml=evList.map(e=>`<tr><td style="font-weight:500;font-size:13px">${e.event}</td><td style="text-align:right;font-family:monospace">${fmt(e.invited)}</td><td style="text-align:right;font-family:monospace">${e.attended}</td><td style="text-align:right"><span class="bdg ${e.rate>=50?'green':e.rate>=30?'blue':'gray'}">${e.rate}%</span></td></tr>`).join('');
+  return `<h2 class="pt">Invites</h2><p class="sub">${fmt(totalInvited)} contacts invited across ${evList.length} events</p>
+<div class="kg">
+<div class="kc"><div class="kv">${fmt(totalInvited)}</div><div class="kl">Total invited</div></div>
+<div class="kc"><div class="kv">${fmt(neverAttended)}</div><div class="kl">Invited, never attended</div><div class="ks">Re-engagement targets</div></div>
+<div class="kc"><div class="kv">${fmt(alwaysAttended)}</div><div class="kl">Always attend</div><div class="ks">When invited (3+ events)</div></div>
+<div class="kc"><div class="kv">${evList.length?evList.reduce((s,e)=>s+e.rate,0)/evList.length|0:0}%</div><div class="kl">Avg invite conversion</div></div>
+</div>
+${sec('Invite Conversion by Event','📊',`<div style="overflow-x:auto"><table><thead><tr><th>Event</th><th style="text-align:right">Invited</th><th style="text-align:right">Attended</th><th style="text-align:right">Rate</th></tr></thead><tbody>${evHtml}</tbody></table></div>`)}`;
+}
+
+function rTypeform(){
+  const ratingsByEvent={};
+  contacts.forEach(c=>{if(c.eventSurveys)c.eventSurveys.forEach(s=>{if(s.rating!=null){if(!ratingsByEvent[s.event])ratingsByEvent[s.event]={sum:0,count:0};ratingsByEvent[s.event].sum+=s.rating;ratingsByEvent[s.event].count++;}});});
+  const avgRatings=Object.entries(ratingsByEvent).map(([e,v])=>({event:e,avg:Math.round(v.sum/v.count*10)/10,count:v.count})).sort((a,b)=>b.avg-a.avg);
+  const allCompanies={};
+  contacts.forEach(c=>{if(c.interestedCompanies)c.interestedCompanies.forEach(co=>{if(co)allCompanies[co]=(allCompanies[co]||0)+1;});});
+  const topCompanies=Object.entries(allCompanies).sort((a,b)=>b[1]-a[1]).slice(0,20);
+  const allTopics=[];contacts.forEach(c=>{if(c.eventSurveys)c.eventSurveys.forEach(s=>{if(s.futureTopics)allTopics.push({event:s.event,text:s.futureTopics});});});
+  const allFeedback=[];contacts.forEach(c=>{if(c.eventSurveys)c.eventSurveys.forEach(s=>{if(s.feedback)allFeedback.push({event:s.event,text:s.feedback,name:c.firstName+' '+c.lastName});});});
+  const totalResponses=contacts.filter(c=>c.eventSurveys&&c.eventSurveys.length).length;
+  function bar(v,max,col){return `<div style="height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${Math.round(v/max*100)}%;background:${col};border-radius:4px"></div></div>`;}
+  function sec(title,icon,content){return `<div class="card" style="margin-bottom:14px"><div class="ch">${icon} ${title}</div><div style="padding:14px 16px">${content}</div></div>`;}
+  const ratingsHtml=avgRatings.length?avgRatings.map(r=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${r.event}</span><span style="color:#888">${r.avg}/10 <span style="font-size:11px">(${r.count} responses)</span></span></div>${bar(r.avg,10,r.avg>=8?'#22c55e':r.avg>=6?'#4f46e5':'#f59e0b')}</div>`).join(''):'<p style="color:#888;font-size:13px">No ratings yet</p>';
+  const companiesHtml=topCompanies.length?topCompanies.map(([k,v])=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${v}</span></div>${bar(v,topCompanies[0][1],'#8b5cf6')}</div>`).join(''):'<p style="color:#888;font-size:13px">No data</p>';
+  const quoteCard=(items,limit=8)=>items.slice(0,limit).map(item=>`<div style="border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin-bottom:8px"><div style="font-size:12px;color:#555;font-style:italic">"${item.text}"</div><div style="font-size:11px;color:#aaa;margin-top:3px">${item.name||''} ${item.event?'&middot; '+item.event:''}</div></div>`).join('');
+  return `<h2 class="pt">Typeform Summary</h2><p class="sub">${totalResponses} respondents across ${avgRatings.length} events · ${contacts.filter(c=>c.eventSurveys&&c.eventSurveys.length>1).length} repeat responders</p>
+${sec('Event Satisfaction Ratings','⭐',ratingsHtml)}
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div>${sec('Top Companies of Interest','🏢',companiesHtml)}</div>
+<div>${sec('Topic Requests','🎯',quoteCard(allTopics)+'<div style="margin-top:6px;font-size:12px;color:#888">${allTopics.length} total requests</div>')}</div>
+</div>
+${sec('Attendee Feedback','💬',quoteCard(allFeedback)+'<div style="margin-top:6px;font-size:12px;color:#888">${allFeedback.length} total responses</div>')}`;
+}
+
+function rSurveys(){
+  // Build stats from loaded contacts
+  const hasData = contacts.filter(c=>c.investingExp||c.portfolioSize||c.assetClasses||c.surveyAccredited||c.whyPrivateMarkets);
+  const total = hasData.length;
+
+  // Accredited
+  const acc = {};
+  contacts.forEach(c=>{const v=c.surveyAccredited||c.accredited;if(v){const k=v==='Yes'?'Yes':v==='No'||v==='No, not yet'?'No':'Not Sure';acc[k]=(acc[k]||0)+1;}});
+
+  // Experience - normalize
+  const expMap = {'Beginner - Just getting going':'Beginner','Beginner - just getting started':'Beginner','Novice - Done a few deals but still learning':'Novice','Novice - done a few deals, still learning':'Novice','Advanced - I\'ve done many deals':'Advanced',"Professional - It's my day job":'Professional',"I'm a Pro -- it's my day job":'Professional'};
+  const exp = {};
+  contacts.forEach(c=>{if(c.investingExp){const k=expMap[c.investingExp]||c.investingExp;exp[k]=(exp[k]||0)+1;}});
+
+  // Portfolio size - normalize
+  const portMap = {'$10K - $50K':'$10K–$50K','10K - $50K':'$10K–$50K','$50K - $1M':'$50K–$1M','50K - $1M':'$50K–$1M','$1M - $5M':'$1M–$5M','1M - $5M':'$1M–$5M','$5M - $50M':'$5M–$50M','5M - $50M':'$5M–$50M','$50 Million +':'$50M+','50M':'$50M+','Not sure':'Not Sure','Rather not say':"Rather Not Say","I'd rather not say":"Rather Not Say"};
+  const port = {};
+  contacts.forEach(c=>{if(c.portfolioSize){const k=portMap[c.portfolioSize]||c.portfolioSize;port[k]=(port[k]||0)+1;}});
+
+  // Asset classes
+  const assets = {};
+  contacts.forEach(c=>{if(c.assetClasses){c.assetClasses.replace(/\|\|/g,'|').split('|').forEach(a=>{a=a.trim();if(a&&a.length<40){const k=a==='Crypto & Blockchain'?'Cryptocurrency & Blockchain':a;assets[k]=(assets[k]||0)+1;}});}});
+
+  // Investments next 12mo
+  const inv12Map = {'Less than five':'< 5','Less than 5':'< 5','Five to fifteen':'5–15','5 to 15':'5–15','More than fifteen':'15+','More than 15':'15+'};
+  const inv12 = {};
+  contacts.forEach(c=>{if(c.investNext12){const k=inv12Map[c.investNext12]||c.investNext12;inv12[k]=(inv12[k]||0)+1;}});
+
+  // Free text responses
+  const topicReqs = contacts.filter(c=>c.surveyTopicRequest).map(c=>c.surveyTopicRequest);
+  const contentSrc = contacts.filter(c=>c.surveyContentSource).map(c=>c.surveyContentSource);
+  const whySub = contacts.filter(c=>c.whySubscribed).map(c=>({email:c.email,name:c.firstName+' '+c.lastName,text:c.whySubscribed}));
+  const whyPM = contacts.filter(c=>c.whyPrivateMarkets).map(c=>({email:c.email,name:c.firstName+' '+c.lastName,text:c.whyPrivateMarkets}));
+
+  const sortedAssets = Object.entries(assets).sort((a,b)=>b[1]-a[1]);
+  const sortedExp = Object.entries(exp).sort((a,b)=>b[1]-a[1]);
+  const sortedPort = [['$10K–$50K',port['$10K–$50K']||0],['$50K–$1M',port['$50K–$1M']||0],['$1M–$5M',port['$1M–$5M']||0],['$5M–$50M',port['$5M–$50M']||0],['$50M+',port['$50M+']||0],['Not Sure',port['Not Sure']||0],['Rather Not Say',port['Rather Not Say']||0]].filter(x=>x[1]>0);
+  const totalAcc = Object.values(acc).reduce((s,v)=>s+v,0);
+  const totalExp = Object.values(exp).reduce((s,v)=>s+v,0);
+  const totalPort = Object.values(port).reduce((s,v)=>s+v,0);
+
+  function bar(val,max,color){return `<div style="height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${Math.round(val/max*100)}%;background:${color};border-radius:4px"></div></div>`;}
+  function section(title,icon,content){return `<div class="card" style="margin-bottom:14px"><div class="ch">${icon} ${title}</div><div style="padding:14px 16px">${content}</div></div>`;}
+
+  const accHtml = Object.entries(acc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${v} <span style="font-size:11px">(${Math.round(v/totalAcc*100)}%)</span></span></div>
+      ${bar(v,totalAcc,k==='Yes'?'#22c55e':k==='No'?'#ef4444':'#f59e0b')}
+    </div>`).join('');
+
+  const expHtml = sortedExp.map(([k,v])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${v} <span style="font-size:11px">(${Math.round(v/totalExp*100)}%)</span></span></div>
+      ${bar(v,sortedExp[0][1],'#4f46e5')}
+    </div>`).join('');
+
+  const portHtml = sortedPort.map(([k,v])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${v} <span style="font-size:11px">(${Math.round(v/totalPort*100)}%)</span></span></div>
+      ${bar(v,sortedPort[0][1],'#0ea5e9')}
+    </div>`).join('');
+
+  const assetsHtml = sortedAssets.map(([k,v])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${v}</span></div>
+      ${bar(v,sortedAssets[0][1],'#8b5cf6')}
+    </div>`).join('');
+
+  const inv12Html = Object.entries(inv12).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k} investments</span><span style="color:#888">${v}</span></div>
+      ${bar(v,Math.max(...Object.values(inv12)),'#f59e0b')}
+    </div>`).join('');
+
+  const quoteCard = (items, limit=6)=>items.slice(0,limit).map(item=>`
+    <div style="border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+      <div style="font-size:12px;color:#555;font-style:italic;margin-bottom:4px">"${item.text||item}"</div>
+      ${item.name?`<div style="font-size:11px;color:#aaa">${item.name}</div>`:''}
+    </div>`).join('');
+
+  return `<h2 class="pt">Surveys & Polls</h2>
+<p class="sub">${total} respondents from Investor Interview survey</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+  <div>
+    ${section('Accredited Investor','✅',accHtml)}
+    ${section('Portfolio Size','💼',portHtml)}
+    ${section('Investments Next 12 Months','📅',inv12Html)}
+  </div>
+  <div>
+    ${section('Investing Experience','📈',expHtml)}
+    ${section('Asset Classes of Interest','🏦',assetsHtml)}
+  </div>
+</div>
+${section('Why They Subscribed to AIR','💬',quoteCard(whySub)+'<div style="margin-top:8px;font-size:12px;color:#888">${whySub.length} responses total</div>')}
+${section('What Interests Them About Private Markets','🔍',quoteCard(whyPM)+'<div style="margin-top:8px;font-size:12px;color:#888">${whyPM.length} responses total</div>')}
+${section('Topic Requests for Future Events','🎯',quoteCard(topicReqs.map(t=>({text:t})))+'<div style="margin-top:8px;font-size:12px;color:#888">${topicReqs.length} requests total</div>')}
+${section('Content Sources They Follow','📰',quoteCard(contentSrc.map(t=>({text:t})))+'<div style="margin-top:8px;font-size:12px;color:#888">${contentSrc.length} responses total</div>')}
+`;
+}
+
+function rInvites(){
+  // Build invite stats per event
+  const eventStats={};
+  contacts.forEach(c=>{
+    if(!c.invites||!c.invites.length) return;
+    c.invites.forEach(inv=>{
+      if(!eventStats[inv.event]) eventStats[inv.event]={invited:0,attended:0};
+      eventStats[inv.event].invited++;
+      if(inv.attended) eventStats[inv.event].attended++;
+    });
+  });
+  const evList=Object.entries(eventStats).map(([e,v])=>({event:e,invited:v.invited,attended:v.attended,rate:v.invited?Math.round(v.attended/v.invited*100):0})).sort((a,b)=>b.rate-a.rate);
+  const totalInvited=contacts.filter(c=>c.invitesSent>0).length;
+  const neverAttended=contacts.filter(c=>c.invitesSent>0&&c.invitesAttended===0).length;
+  const alwaysAttended=contacts.filter(c=>c.invitesSent>=3&&c.invitesAttended===c.invitesSent).length;
+  function bar(v,max,col){return `<div style="height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${Math.round(v/max*100)}%;background:${col};border-radius:4px"></div></div>`;}
+  function sec(title,icon,content){return `<div class="card" style="margin-bottom:14px"><div class="ch">${icon} ${title}</div><div style="padding:14px 16px">${content}</div></div>`;}
+  const evHtml=evList.map(e=>`<tr><td style="font-weight:500;font-size:13px">${e.event}</td><td style="text-align:right;font-family:monospace">${fmt(e.invited)}</td><td style="text-align:right;font-family:monospace">${e.attended}</td><td style="text-align:right"><span class="bdg ${e.rate>=50?'green':e.rate>=30?'blue':'gray'}">${e.rate}%</span></td></tr>`).join('');
+  return `<h2 class="pt">Invites</h2><p class="sub">${fmt(totalInvited)} contacts invited across ${evList.length} events</p>
+<div class="kg">
+<div class="kc"><div class="kv">${fmt(totalInvited)}</div><div class="kl">Total invited</div></div>
+<div class="kc"><div class="kv">${fmt(neverAttended)}</div><div class="kl">Invited, never attended</div><div class="ks">Re-engagement targets</div></div>
+<div class="kc"><div class="kv">${fmt(alwaysAttended)}</div><div class="kl">Always attend</div><div class="ks">When invited (3+ events)</div></div>
+<div class="kc"><div class="kv">${evList.length?evList.reduce((s,e)=>s+e.rate,0)/evList.length|0:0}%</div><div class="kl">Avg invite conversion</div></div>
+</div>
+${sec('Invite Conversion by Event','📊',`<div style="overflow-x:auto"><table><thead><tr><th>Event</th><th style="text-align:right">Invited</th><th style="text-align:right">Attended</th><th style="text-align:right">Rate</th></tr></thead><tbody>${evHtml}</tbody></table></div>`)}`;
+}
+
+function rTypeform(){
+  const ratingsByEvent={};
+  contacts.forEach(c=>{if(c.eventSurveys)c.eventSurveys.forEach(s=>{if(s.rating!=null){if(!ratingsByEvent[s.event])ratingsByEvent[s.event]={sum:0,count:0};ratingsByEvent[s.event].sum+=s.rating;ratingsByEvent[s.event].count++;}});});
+  const avgRatings=Object.entries(ratingsByEvent).map(([e,v])=>({event:e,avg:Math.round(v.sum/v.count*10)/10,count:v.count})).sort((a,b)=>b.avg-a.avg);
+  const allCompanies={};
+  contacts.forEach(c=>{if(c.interestedCompanies)c.interestedCompanies.forEach(co=>{if(co)allCompanies[co]=(allCompanies[co]||0)+1;});});
+  const topCompanies=Object.entries(allCompanies).sort((a,b)=>b[1]-a[1]).slice(0,20);
+  const allTopics=[];contacts.forEach(c=>{if(c.eventSurveys)c.eventSurveys.forEach(s=>{if(s.futureTopics)allTopics.push({event:s.event,text:s.futureTopics});});});
+  const allFeedback=[];contacts.forEach(c=>{if(c.eventSurveys)c.eventSurveys.forEach(s=>{if(s.feedback)allFeedback.push({event:s.event,text:s.feedback,name:c.firstName+' '+c.lastName});});});
+  const totalResponses=contacts.filter(c=>c.eventSurveys&&c.eventSurveys.length).length;
+  function bar(v,max,col){return `<div style="height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${Math.round(v/max*100)}%;background:${col};border-radius:4px"></div></div>`;}
+  function sec(title,icon,content){return `<div class="card" style="margin-bottom:14px"><div class="ch">${icon} ${title}</div><div style="padding:14px 16px">${content}</div></div>`;}
+  const ratingsHtml=avgRatings.length?avgRatings.map(r=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${r.event}</span><span style="color:#888">${r.avg}/10 <span style="font-size:11px">(${r.count} responses)</span></span></div>${bar(r.avg,10,r.avg>=8?'#22c55e':r.avg>=6?'#4f46e5':'#f59e0b')}</div>`).join(''):'<p style="color:#888;font-size:13px">No ratings yet</p>';
+  const companiesHtml=topCompanies.length?topCompanies.map(([k,v])=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${v}</span></div>${bar(v,topCompanies[0][1],'#8b5cf6')}</div>`).join(''):'<p style="color:#888;font-size:13px">No data</p>';
+  const quoteCard=(items,limit=8)=>items.slice(0,limit).map(item=>`<div style="border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin-bottom:8px"><div style="font-size:12px;color:#555;font-style:italic">"${item.text}"</div><div style="font-size:11px;color:#aaa;margin-top:3px">${item.name||''} ${item.event?'&middot; '+item.event:''}</div></div>`).join('');
+  return `<h2 class="pt">Typeform Summary</h2><p class="sub">${totalResponses} respondents across ${avgRatings.length} events · ${contacts.filter(c=>c.eventSurveys&&c.eventSurveys.length>1).length} repeat responders</p>
+${sec('Event Satisfaction Ratings','⭐',ratingsHtml)}
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div>${sec('Top Companies of Interest','🏢',companiesHtml)}</div>
+<div>${sec('Topic Requests','🎯',quoteCard(allTopics)+'<div style="margin-top:6px;font-size:12px;color:#888">${allTopics.length} total requests</div>')}</div>
+</div>
+${sec('Attendee Feedback','💬',quoteCard(allFeedback)+'<div style="margin-top:6px;font-size:12px;color:#888">${allFeedback.length} total responses</div>')}`;
+}
+
+function rSurveys(){
+  const acc={},exp={},port={},assets={},inv12={};
+  const expMap={'Beginner - Just getting going':'Beginner','Beginner - just getting started':'Beginner','Novice - Done a few deals but still learning':'Novice','Novice - done a few deals, still learning':'Novice','Advanced - I\'ve done many deals':'Advanced',"Professional - It's my day job":'Professional'};
+  const portMap={'$10K - $50K':'$10K–$50K','10K - $50K':'$10K–$50K','$50K - $1M':'$50K–$1M','50K - $1M':'$50K–$1M','$1M - $5M':'$1M–$5M','1M - $5M':'$1M–$5M','$5M - $50M':'$5M–$50M','5M - $50M':'$5M–$50M','$50 Million +':'$50M+',"I'd rather not say":"Rather Not Say"};
+  contacts.forEach(c=>{
+    const av=c.accredited;if(av){const k=av==='Yes'?'Yes':av.toLowerCase().includes('no')?'No':'Not Sure';acc[k]=(acc[k]||0)+1;}
+    if(c.investingExp){const k=expMap[c.investingExp]||c.investingExp;exp[k]=(exp[k]||0)+1;}
+    if(c.portfolioSize){const k=portMap[c.portfolioSize]||c.portfolioSize;port[k]=(port[k]||0)+1;}
+    if(c.assetClasses){c.assetClasses.replace(/\|\|/g,'|').split('|').forEach(a=>{a=a.trim();if(a&&a.length<40){const k=a==='Crypto & Blockchain'?'Cryptocurrency & Blockchain':a;assets[k]=(assets[k]||0)+1;}});}
+    if(c.investNext12){const km={'Less than five':'< 5','Less than 5':'< 5','Five to fifteen':'5–15','More than fifteen':'15+'};const k=km[c.investNext12]||c.investNext12;inv12[k]=(inv12[k]||0)+1;}
+  });
+  const ratingsByEvent={};
+  contacts.forEach(c=>{if(c.eventSurveys)c.eventSurveys.forEach(s=>{if(s.rating!=null){if(!ratingsByEvent[s.event])ratingsByEvent[s.event]={sum:0,count:0};ratingsByEvent[s.event].sum+=s.rating;ratingsByEvent[s.event].count++;}});});
+  const avgRatings=Object.entries(ratingsByEvent).map(([e,v])=>({event:e,avg:Math.round(v.sum/v.count*10)/10,count:v.count})).sort((a,b)=>b.avg-a.avg);
+  const whySub=contacts.filter(c=>c.whySubscribed).map(c=>({name:c.firstName+' '+c.lastName,text:c.whySubscribed}));
+  const whyPM=contacts.filter(c=>c.whyPrivateMarkets).map(c=>({name:c.firstName+' '+c.lastName,text:c.whyPrivateMarkets}));
+  const topicReqs=contacts.filter(c=>c.surveyTopicRequest).map(c=>c.surveyTopicRequest);
+  const contentSrc=contacts.filter(c=>c.surveyContentSource).map(c=>c.surveyContentSource);
+  function bar(v,max,col){return `<div style="height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${Math.round(v/max*100)}%;background:${col};border-radius:4px"></div></div>`;}
+  function sec(title,icon,content){return `<div class="card" style="margin-bottom:14px"><div class="ch">${icon} ${title}</div><div style="padding:14px 16px">${content}</div></div>`;}
+  const mv=(o)=>Object.values(o).length?Math.max(...Object.values(o)):1;
+  const accHtml=Object.entries(acc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${v}</span></div>${bar(v,mv(acc),k==='Yes'?'#22c55e':'#ef4444')}</div>`).join('');
+  const expHtml=Object.entries(exp).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${v}</span></div>${bar(v,mv(exp),'#4f46e5')}</div>`).join('');
+  const portOrder=['$10K–$50K','$50K–$1M','$1M–$5M','$5M–$50M','$50M+','Not Sure','Rather Not Say'];
+  const portHtml=portOrder.filter(k=>port[k]).map(k=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${port[k]}</span></div>${bar(port[k],mv(port),'#0ea5e9')}</div>`).join('');
+  const assetsHtml=Object.entries(assets).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${v}</span></div>${bar(v,mv(assets),'#8b5cf6')}</div>`).join('');
+  const inv12Html=Object.entries(inv12).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${k}</span><span style="color:#888">${v}</span></div>${bar(v,mv(inv12),'#f59e0b')}</div>`).join('');
+  const ratingsHtml=avgRatings.map(r=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">${r.event}</span><span style="color:#888">${r.avg}/10 (${r.count})</span></div>${bar(r.avg,10,r.avg>=8?'#22c55e':r.avg>=6?'#4f46e5':'#f59e0b')}</div>`).join('');
+  const quoteCard=(items,limit=6)=>items.slice(0,limit).map(item=>`<div style="border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin-bottom:8px"><div style="font-size:12px;color:#555;font-style:italic">"${item.text||item}"</div>${item.name?`<div style="font-size:11px;color:#aaa;margin-top:3px">${item.name}</div>`:''}</div>`).join('');
+  return `<h2 class="pt">Surveys & Polls</h2><p class="sub">${whySub.length} investor interview responses &middot; ${avgRatings.length} events rated</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div>${sec('Accredited Investor','✅',accHtml||'No data')}${sec('Portfolio Size','💼',portHtml||'No data')}${sec('Investments Next 12 Months','📅',inv12Html||'No data')}</div>
+<div>${sec('Investing Experience','📈',expHtml||'No data')}${sec('Asset Classes of Interest','🏦',assetsHtml||'No data')}</div>
+</div>
+${sec('Event Satisfaction Ratings','⭐',ratingsHtml||'No ratings yet')}
+${sec('Why They Subscribed','💬',quoteCard(whySub))}
+${sec('What Interests Them About Private Markets','🔍',quoteCard(whyPM))}
+${sec('Topic Requests','🎯',quoteCard(topicReqs.map(t=>({text:t}))))}
+${sec('Content Sources They Follow','📰',quoteCard(contentSrc.map(t=>({text:t}))))}`;
+}
+function render(){
+  document.querySelectorAll('.nb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  const el=document.getElementById('ct');
+  if(view==='d')el.innerHTML=rDash();
+  else if(view==='c'&&!selC)el.innerHTML=rCont();
+  else if(view==='c'&&selC)el.innerHTML=rDet();
+  else if(view==='e')el.innerHTML=rEvts();
+  else if(view==='s')el.innerHTML=rSurveys();
+  else if(view==='s')el.innerHTML=rSurveys();
+  else if(view==='i')el.innerHTML=rInvites();
+  else if(view==='t')el.innerHTML=rTypeform();
+  else el.innerHTML=rUpload();
+  bind();
+}
+function rDash(){
+  const t=contacts.length,ac=contacts.filter(c=>c.accredited==='Yes').length,ny=contacts.filter(c=>c.ny).length;
+  const ae=t?Math.round(contacts.reduce((s,c)=>s+eng(c),0)/t):0;
+  const rev=[...events].sort((a,b)=>a.date>b.date?-1:1).slice(0,12);
+  return`<h2 class="pt">Events Summary</h2><p class="sub">Audience overview across ${events.length} events</p>
+<div class="kg">
+<div class="kc"><div class="kv">${fmt(t)}</div><div class="kl">Total contacts</div></div>
+<div class="kc"><div class="kv">${fmt(ac)}</div><div class="kl">Accredited</div><div class="ks">${t?pct(ac/t):'-'}</div></div>
+<div class="kc"><div class="kv">${fmt(ny)}</div><div class="kl">NY contacts</div></div>
+<div class="kc"><div class="kv">${ae}%</div><div class="kl">Avg engagement</div></div>
+<div class="kc"><div class="kv">${events.length}</div><div class="kl">Events</div></div>
+</div>
+
+<div class="card"><div class="ch">Recent events</div><div style="overflow-x:auto">
+<table><thead><tr><th>Event</th><th>Date</th><th>Registrations</th><th>Attended</th><th>Rate</th></tr></thead><tbody>
+${rev.map(ev=>`<tr><td style="font-weight:600">${ev.fullName||ev.nickname}</td><td style="font-family:monospace;font-size:11px;color:#888">${ev.date}</td><td>${fmt(ev.registrations)}</td><td>${fmt(ev.attendees)}</td><td><span class="bdg ${ev.attendanceRate>=.5?'green':ev.attendanceRate>=.35?'blue':'amber'}">${pct(ev.attendanceRate)}</span></td></tr>`).join('')}
+</tbody></table></div></div>`;
+}
+function rCont(){
+  const fil=getFil(),tp=Math.ceil(fil.length/PS),p=Math.min(pg,Math.max(1,tp));
+  const sl=fil.slice((p-1)*PS,p*PS);
+  return`<h2 class="pt">Contacts</h2><p class="sub">${fmt(fil.length)} of ${fmt(contacts.length)} contacts</p>
+<div class="fil">
+<input id="si" placeholder="Search name or email…" value="${srch.replace(/"/g,'&quot;')}">
+<select id="fa"><option${fAc==='All'?' selected':''}>All</option><option${fAc==='Yes'?' selected':''}>Yes</option><option${fAc==='No'?' selected':''}>No</option></select>
+<select id="fn2"><option${fNY==='All'?' selected':''}>All</option><option value="NY"${fNY==='NY'?' selected':''}>NY</option><option value="Non-NY"${fNY==='Non-NY'?' selected':''}>Non-NY</option></select>
+<select id="fs"><option value="ta"${sBy==='ta'?' selected':''}>Sort: Attended</option><option value="tr"${sBy==='tr'?' selected':''}>Sort: Registered</option><option value="or"${sBy==='or'?' selected':''}>Sort: Open rate</option><option value="fn"${sBy==='fn'?' selected':''}>Sort: Name A–Z</option></select>
+<button id="sd">${sDir==='desc'?'↓ Desc':'↑ Asc'}</button>
+</div>
+<div class="card"><div style="overflow-x:auto"><table>
+<thead><tr><th>#</th><th>Name</th><th>Email</th><th>Accredited</th><th>NY</th><th style="text-align:right">Reg</th><th style="text-align:right">Att</th><th style="text-align:right">Invited</th><th style="text-align:right">Inv. Att.</th><th style="text-align:right">Avg Rating</th><th style="text-align:right">Open%</th></tr></thead>
+<tbody>${sl.map((c,i)=>`<tr class="row" data-id="${c.id}"><td style="color:#888;font-size:11px">${(p-1)*PS+i+1}</td><td style="font-weight:600;white-space:nowrap">${c.firstName} ${c.lastName}</td><td style="color:#555;font-size:12px">${c.email}</td><td>${c.accredited==='Yes'?'<span class="bdg green">✓ Yes</span>':c.accredited?`<span class="bdg gray">${c.accredited}</span>`:'<span style="color:#ccc">—</span>'}</td><td>${c.ny?'<span class="bdg blue">NY</span>':'<span style="color:#ccc">—</span>'}</td><td style="text-align:right;font-family:monospace">${c.totalRegistered}</td><td style="text-align:right;font-family:monospace">${c.totalAttended}</td><td style="text-align:right;font-family:monospace">${c.invitesSent||"—"}</td><td style="text-align:right;font-family:monospace">${c.invitesSent?c.invitesAttended+"/"+c.invitesSent:"—"}</td><td style="text-align:right;font-family:monospace">${c.avgEventRating||"—"}</td><td style="text-align:right;font-family:monospace;color:#888">${c.openRate}%</td></tr>`).join('')}</tbody>
+</table></div>
+<div class="pg"><span>Page ${p} of ${tp} · ${fmt(fil.length)} results</span>
+<div style="display:flex;gap:6px"><button id="pv" ${p<=1?'disabled':''}>← Prev</button><button id="nx" ${p>=tp?'disabled':''}>Next →</button></div></div></div>`;
+}
+function rDet(){
+  const c=selC,s=eng(c),b=bFor(s);
+  const h=[...c.eventHistory].sort((a,b2)=>a.date>b2.date?-1:1);
+  return`<button class="bk" id="bk">← Back to contacts</button>
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+<div class="av">${ini(c)}</div>
+<div><div style="font-size:18px;font-weight:600">${c.firstName} ${c.lastName}</div>
+<div style="color:#555;margin-top:2px">${c.email}</div>
+<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+${c.accredited==='Yes'?'<span class="bdg green">Accredited</span>':''}
+${c.ny?'<span class="bdg blue">NY</span>':''}
+<span class="bdg ${b.c}">${b.l}</span></div></div></div>
+<div class="sg">
+<div class="sc2"><div class="sv">${c.totalRegistered}</div><div class="sl">Events Registered</div></div>
+<div class="sc2"><div class="sv">${c.totalAttended}</div><div class="sl">Events Attended</div></div>
+<div class="sc2"><div class="sv">${c.totalRegistered?pct(c.totalAttended/c.totalRegistered):'—'}</div><div class="sl">Att. rate</div></div>
+<div class="sc2"><div class="sv">${c.openRate}%</div><div class="sl">Open rate</div></div>
+<div class="sc2"><div class="sv">${c.clickRate}%</div><div class="sl">Click rate</div></div>
+<div class="sc2"><div class="sv">${c.totalSent||0}</div><div class="sl">Emails sent</div></div>
+<div class="sc2"><div class="sv">${c.totalOpened||0}</div><div class="sl">Emails opened</div></div>
+<div class="sc2"><div class="sv">${c.totalClicked||0}</div><div class="sl">Emails clicked</div></div>
+<div class="sc2"><div class="sv">${c.beeStatus||'—'}</div><div class="sl">Sub status</div></div>
+</div>
+${(c.assetClasses||c.portfolioSize||c.investingExp||c.investNext12||c.tags)?`
+<div class="card" style="margin-bottom:12px"><div class="ch">Investor Profile</div>
+<div style="padding:10px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+${c.assetClasses?`<div><div style="font-size:11px;color:#888;margin-bottom:2px">Asset Classes</div><div>${c.assetClasses.replace(/\|\|/g,', ')}</div></div>`:''}
+${c.portfolioSize?`<div><div style="font-size:11px;color:#888;margin-bottom:2px">Portfolio Size</div><div>${c.portfolioSize}</div></div>`:''}
+${c.investingExp?`<div><div style="font-size:11px;color:#888;margin-bottom:2px">Experience</div><div>${c.investingExp}</div></div>`:''}
+${c.investNext12?`<div><div style="font-size:11px;color:#888;margin-bottom:2px">Investing next 12mo</div><div>${c.investNext12}</div></div>`:''}
+${c.surveyTopicRequest?`<div><div style="font-size:11px;color:#888;margin-bottom:2px">Topic Request</div><div>${c.surveyTopicRequest}</div></div>`:''}
+${c.surveyContentSource?`<div><div style="font-size:11px;color:#888;margin-bottom:2px">Content Source</div><div>${c.surveyContentSource}</div></div>`:''}
+${c.whyPrivateMarkets?`<div style="grid-column:1/-1"><div style="font-size:11px;color:#888;margin-bottom:2px">Why Private Markets</div><div style="color:#555;font-style:italic">"${c.whyPrivateMarkets}"</div></div>`:''}
+${c.whySubscribed?`<div style="grid-column:1/-1"><div style="font-size:11px;color:#888;margin-bottom:2px">Why Subscribed</div><div style="color:#555;font-style:italic">"${c.whySubscribed}"</div></div>`:''}
+${c.acquisitionSource?`<div><div style="font-size:11px;color:#888;margin-bottom:2px">Acquisition Source</div><div>${c.acquisitionSource}</div></div>`:''}
+${c.tags?`<div style="grid-column:1/-1"><div style="font-size:11px;color:#888;margin-bottom:4px">Tags</div><div style="display:flex;flex-wrap:wrap;gap:4px">${c.tags.split(',').map(t=>`<span class="bdg gray">${t.trim()}</span>`).join('')}</div></div>`:''}
+</div></div>`:''}
+${c.surveyTopics&&c.surveyTopics!=='-'?`<div class="card" style="margin-bottom:12px"><div class="ch">Survey topics</div><div style="padding:10px 14px;font-size:13px;color:#555">${c.surveyTopics}</div></div>`:''}
+<div class="card"><div class="ch">Event history (${h.length})</div>
+<div style="max-height:320px;overflow-y:auto"><table>
+<thead><tr><th>Event</th><th>Date</th><th>Status</th></tr></thead>
+<tbody>${h.map(ev=>`<tr><td style="font-weight:600">${ev.name}</td><td style="font-family:monospace;font-size:11px;color:#888">${ev.date}</td><td><span class="bdg ${ev.status==='Attended'?'green':'gray'}">${ev.status}</span></td></tr>`).join('')}</tbody>
+</table></div></div>
+${c.invites&&c.invites.length?`<div class="card" style="margin-top:12px"><div class="ch">Invites (${c.invites.length}) &middot; Attended ${c.invitesAttended} of ${c.invitesSent} (${c.invitesSent?Math.round(c.invitesAttended/c.invitesSent*100):0}%)</div><div style="max-height:250px;overflow-y:auto"><table><thead><tr><th>Event</th><th>Date Sent</th><th>Attended</th></tr></thead><tbody>${c.invites.map(inv=>`<tr><td style="font-size:13px">${inv.event}</td><td style="font-family:monospace;font-size:11px;color:#888">${inv.dateSent}</td><td>${inv.attended?'<span class="bdg green">✓ Yes</span>':'<span class="bdg gray">✗ No</span>'}</td></tr>`).join('')}</tbody></table></div></div>`:''}
+${c.eventSurveys&&c.eventSurveys.length?`<div class="card" style="margin-top:12px"><div class="ch">Event Surveys (${c.eventSurveys.length})${c.avgEventRating?' &middot; Avg: <b>'+c.avgEventRating+'/10</b>':''}</div><div style="max-height:300px;overflow-y:auto">${c.eventSurveys.map(s=>`<div style="padding:10px 14px;border-bottom:1px solid #f0f0f0"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-weight:600;font-size:13px">${s.event}</span>${s.rating!=null?`<span class="bdg ${s.rating>=8?'green':s.rating>=6?'blue':'amber'}">${s.rating}/10</span>`:''}</div>${s.companies&&s.companies.length?`<div style="font-size:12px;margin-bottom:2px">Companies: <b>${s.companies.join(', ')}</b></div>`:''} ${s.budget?`<div style="font-size:12px;margin-bottom:2px">Budget: <b>${s.budget}</b></div>`:''} ${s.futureTopics?`<div style="font-size:12px;color:#666">${s.futureTopics}</div>`:''} ${s.feedback?`<div style="font-size:12px;color:#888;font-style:italic">"${s.feedback}"</div>`:''}</div>`).join('')}</div></div>`:''}`;
+}
+function rEvts(){
+  const s=[...events].sort((a,b)=>a.date>b.date?-1:1);
+  return`<h2 class="pt">Events</h2><p class="sub">${events.length} events tracked</p>
+<div class="eg">${s.map(ev=>`<div class="ec">
+<div class="en">${ev.fullName||ev.nickname}</div>
+<div class="ed">${ev.date}</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<div><div style="font-size:19px;font-weight:600">${fmt(ev.registrations)}</div><div style="font-size:11px;color:#888">Reg.</div></div>
+<div style="text-align:right"><div style="font-size:19px;font-weight:600;color:#4f46e5">${fmt(ev.attendees)}</div><div style="font-size:11px;color:#888">Attended</div></div>
+</div>
+<div class="bar"><div class="bf" style="width:${Math.round(ev.attendanceRate*100)}%;background:${ev.attendanceRate>=.5?'#22c55e':ev.attendanceRate>=.35?'#3b82f6':'#f59e0b'}"></div></div>
+<div style="text-align:right;font-size:11px;color:#888;margin-top:4px">${pct(ev.attendanceRate)} attendance</div>
+</div>`).join('')}</div>`;
+}
+function rUpload(){
+  return`<h2 class="pt">Upload attendance list</h2><p class="sub">Add a new event Excel file to update contacts</p>
+<label class="uz" for="fi2">
+<p>📂 Drop Excel file here or click to browse</p>
+<small>.xlsx or .xls · Email column required</small>
+<input type="file" id="fi2" accept=".xlsx,.xls" style="display:none"></label>
+<div id="ur"></div>
+<div class="fb"><h3>Expected format</h3>
+<code style="font-family:monospace;font-size:12px;color:#555;display:block;margin-bottom:8px">Email | First Name | Last Name | Status (optional)</code>
+<div style="font-size:12px;color:#666;line-height:1.8">
+• <b>Email</b> column is required<br>
+• <b>Status</b>: "Attended" / "No Show" — omit = defaults to Attended<br>
+• <b>Event name</b> read from filename · <b>Date</b> YYYY-MM-DD auto-detected<br>
+• New contacts created automatically
+</div></div>`;
+}
+function bind(){
+  document.querySelectorAll('.nb[data-v]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;selC=null;pg=1;render();}));
+  let _debTimer=null;
+  const si=document.getElementById('si');if(si)si.addEventListener('input',e=>{
+    clearTimeout(_debTimer);
+    const v=e.target.value;
+    _debTimer=setTimeout(()=>{srch=v;pg=1;invalidateCache();render();},180);
+  });
+  const fa=document.getElementById('fa');if(fa)fa.addEventListener('change',e=>{fAc=e.target.value;pg=1;invalidateCache();render();});
+  const fn2=document.getElementById('fn2');if(fn2)fn2.addEventListener('change',e=>{fNY=e.target.value;pg=1;invalidateCache();render();});
+  const fs=document.getElementById('fs');if(fs)fs.addEventListener('change',e=>{sBy=e.target.value;invalidateCache();render();});
+  const sd=document.getElementById('sd');if(sd)sd.addEventListener('click',()=>{sDir=sDir==='desc'?'asc':'desc';invalidateCache();render();});
+  const pv=document.getElementById('pv');if(pv)pv.addEventListener('click',()=>{pg=Math.max(1,pg-1);render();});
+  const nx=document.getElementById('nx');if(nx)nx.addEventListener('click',()=>{pg++;render();});
+  const bk=document.getElementById('bk');if(bk)bk.addEventListener('click',()=>{selC=null;render();});
+  document.querySelectorAll('.row[data-id]').forEach(tr=>tr.addEventListener('click',()=>{selC=contacts.find(c=>c.id===+tr.dataset.id)||null;render();}));
+  const fi2=document.getElementById('fi2');if(fi2)fi2.addEventListener('change',doUpload);
+}
+function doUpload(e){
+  const file=e.target.files[0];if(!file)return;
+  const ur=document.getElementById('ur');
+  ur.innerHTML='<div class="al al-ok">Loading Excel parser…</div>';
+  e.target.value='';
+  loadXLSX(()=>runUpload(file,ur));
+}
+async function runUpload(file,ur){
+  ur.innerHTML='<div class="al al-ok">Processing…</div>';
+  try{
+    const {read,utils}=XLSX;
+    const buf=await file.arrayBuffer();
+    const wb=read(buf);
+    const ws=wb.Sheets[wb.SheetNames[0]];
+    const rows=utils.sheet_to_json(ws,{defval:null});
+    if(!rows.length){ur.innerHTML='<div class="al al-er">No rows found.</div>';return;}
+    const keys=Object.keys(rows[0]);
+    const ek=keys.find(k=>k.toLowerCase().includes('email'));
+    if(!ek){ur.innerHTML='<div class="al al-er">No Email column found.</div>';return;}
+    let evName=file.name.replace(/\.(xlsx|xls)$/i,'').trim(),evDate='';
+    const dm=evName.match(/(\d{4}-\d{2}-\d{2})/);
+    if(dm){evDate=dm[1];evName=evName.replace(dm[0],'').replace(/[_\-]+/g,' ').trim();}
+    const meta=new Set(['#','first name','last name','email','name','full name','first','last']);
+    const sk=keys.find(k=>k.toLowerCase()!==ek.toLowerCase()&&/status|attend/i.test(k))||keys.find(k=>!meta.has(k.toLowerCase())&&k.toLowerCase()!==ek.toLowerCase());
+    let upd=0,add=0;
+    for(const row of rows){
+      const em=(row[ek]||'').toString().trim().toLowerCase();
+      if(!em||!em.includes('@'))continue;
+      let st='Attended';
+      if(sk&&row[sk]!=null){const sv=row[sk].toString().toLowerCase();if(sv.includes('no')||sv==='0'||sv.includes('absent'))st='No Show';}
+      const idx=contacts.findIndex(c=>c.email.toLowerCase()===em);
+      if(idx>=0){
+        const c=contacts[idx];
+        const ei=c.eventHistory.findIndex(ev=>ev.name===evName);
+        if(ei>=0)c.eventHistory[ei].status=st;
+        else c.eventHistory.push({name:evName,date:evDate,status:st});
+        c.totalRegistered=c.eventHistory.length;
+        c.totalAttended=c.eventHistory.filter(ev=>ev.status==='Attended').length;
+        upd++;
+      }else{
+        const fk=keys.find(k=>/first/i.test(k)),lk=keys.find(k=>/last/i.test(k)),nk=keys.find(k=>/^(full.?name|name)$/i.test(k));
+        let fn='',ln='';
+        if(fk)fn=(row[fk]||'').toString();if(lk)ln=(row[lk]||'').toString();
+        if(!fn&&nk){const p=(row[nk]||'').toString().split(' ');fn=p[0];ln=p.slice(1).join(' ');}
+        contacts.push({id:contacts.length+1,firstName:fn,lastName:ln,email:em,ny:false,accredited:'',openRate:0,clickRate:0,totalRegistered:1,totalAttended:st==='Attended'?1:0,surveysAnswered:0,surveyTopics:'',eventHistory:[{name:evName,date:evDate,status:st}]});
+        add++;
+      }
+    }
+    if(!events.find(ev=>ev.nickname===evName)){
+      const att=contacts.filter(c=>c.eventHistory.find(ev=>ev.name===evName&&ev.status==='Attended')).length;
+      const reg=contacts.filter(c=>c.eventHistory.find(ev=>ev.name===evName)).length;
+      events.push({nickname:evName,fullName:evName,date:evDate,registrations:reg,attendees:att,attendanceRate:reg?att/reg:0});
+    }
+    document.getElementById('sc').textContent=fmt(contacts.length)+' contacts · '+events.length+' events';
+    ur.innerHTML=`<div class="al al-ok"><b>Done!</b> Event: "${evName}" · ${upd} updated · ${add} new contacts added</div>`;
+  }catch(err){ur.innerHTML=`<div class="al al-er">Error: ${err.message}</div>`;}
+}
+// Render immediately — XLSX loaded lazily on upload
+function loadXLSX(cb){
+  if(window.XLSX){cb();return;}
+  const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+  s.onload=cb;
+  s.onerror=()=>{document.getElementById('ur').innerHTML='<div class="al al-er">Failed to load Excel parser. Check your internet connection.</div>';};
+  document.head.appendChild(s);
+}
+</script>
+</body>
+</html>
